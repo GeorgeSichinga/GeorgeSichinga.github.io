@@ -54,3 +54,12 @@ Static personal portfolio for George Sichinga, served by GitHub Pages at https:/
 python -m http.server 8000
 ```
 Then open http://localhost:8000.
+
+## Refresh the air quality data
+```
+cd tools/airquality
+go test ./...
+go run . -out ../../data/air.json
+```
+GitHub Actions (.github/workflows/pages.yml) does this daily and deploys the site.
+It needs Settings -> Pages -> Source = "GitHub Actions" (ask George before changing settings).
