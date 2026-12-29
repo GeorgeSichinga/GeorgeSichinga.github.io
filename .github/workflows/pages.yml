@@ -5,6 +5,8 @@
 # job runs the Go program, writes data/air.json and publishes the static files.
 #
 # Needs: repository Settings -> Pages -> Source = "GitHub Actions".
+# Note: GitHub pauses scheduled workflows after 60 days without a push.
+# If the chart says the data is old, re-enable this workflow in the Actions tab.
 
 name: Build and deploy site
 
@@ -17,8 +19,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -28,9 +28,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version-file: tools/airquality/go.mod
           cache: false
@@ -41,9 +41,17 @@ jobs:
 
       - name: Fetch fresh PM2.5 data
         working-directory: tools/airquality
-        # If Open-Meteo is down, keep the last committed data/air.json
-        # instead of failing the whole deploy. The chart shows its age.
-        run: go run . -out ../../data/air.json || echo "::warning::Air quality fetch failed; deploying the previous data."
+        # If Open-Meteo is down, reuse the data that is live on the site right
+        # now (not the older copy saved in the repo). The chart shows its age.
+        run: |
+          if ! go run . -out ../../data/air.json; then
+            echo "::warning::Air quality fetch failed; reusing the live data."
+            curl -fsSL https://georgesichinga.github.io/data/air.json -o ../../data/air.json.live \
+              && python3 -m json.tool ../../data/air.json.live > /dev/null \
+              && mv ../../data/air.json.live ../../data/air.json \
+              || echo "::warning::Live data not available either; using the copy in the repo."
+            rm -f ../../data/air.json.live
+          fi
 
       - name: Collect the files to publish
         # Only the website files go online, not the tools or notes.
@@ -54,13 +62,16 @@ jobs:
 
       - uses: actions/configure-pages@v5
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write    # publish to GitHub Pages
+      id-token: write # prove the deploy comes from this workflow
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
