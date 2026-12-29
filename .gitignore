@@ -1,2 +1,5 @@
 # Private files (CVs etc.) - never commit
 private/
+
+# Temporary file written by the air quality tool
+data/*.tmp
