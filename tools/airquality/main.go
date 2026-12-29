@@ -114,29 +114,50 @@ func run(outPath string, keepDays int) error {
 	return writeJSON(outPath, result)
 }
 
-// fetch asks Open-Meteo for hourly PM2.5 covering the last pastDays days.
+// fetch asks Open-Meteo for hourly PM2.5, retrying a few times because a
+// brief network error or server hiccup should not skip a day's update.
 func fetch(pastDays int) (*apiResponse, error) {
+	waits := []time.Duration{5 * time.Second, 15 * time.Second}
+	var err error
+	for attempt := 0; ; attempt++ {
+		var data *apiResponse
+		var retry bool
+		data, retry, err = fetchOnce(pastDays)
+		if err == nil {
+			return data, nil
+		}
+		if !retry || attempt >= len(waits) {
+			return nil, err
+		}
+		fmt.Fprintf(os.Stderr, "airquality: %v; retrying in %s\n", err, waits[attempt])
+		time.Sleep(waits[attempt])
+	}
+}
+
+// fetchOnce makes one request. retry reports whether trying again might help
+// (network errors and 5xx server errors), as opposed to a bad reply.
+func fetchOnce(pastDays int) (data *apiResponse, retry bool, err error) {
 	url := fmt.Sprintf("%s?latitude=%.4f&longitude=%.4f&hourly=pm2_5&past_days=%d&forecast_days=1&timezone=%s",
 		apiURL, latitude, longitude, pastDays, timezone)
 
 	client := &http.Client{Timeout: 30 * time.Second}
 	res, err := client.Get(url)
 	if err != nil {
-		return nil, fmt.Errorf("request failed: %w", err)
+		return nil, true, fmt.Errorf("request failed: %w", err)
 	}
 	defer res.Body.Close() // runs when fetch returns, whatever happens
 
 	if res.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("API returned %s", res.Status)
+		return nil, res.StatusCode >= 500, fmt.Errorf("API returned %s", res.Status)
 	}
-	var data apiResponse
-	if err := json.NewDecoder(res.Body).Decode(&data); err != nil {
-		return nil, fmt.Errorf("could not read API reply: %w", err)
+	var d apiResponse
+	if err := json.NewDecoder(res.Body).Decode(&d); err != nil {
+		return nil, false, fmt.Errorf("could not read API reply: %w", err)
 	}
-	if len(data.Hourly.Time) != len(data.Hourly.PM25) {
-		return nil, errors.New("API reply has mismatched time and pm2_5 lists")
+	if len(d.Hourly.Time) != len(d.Hourly.PM25) {
+		return nil, false, errors.New("API reply has mismatched time and pm2_5 lists")
 	}
-	return &data, nil
+	return &d, false, nil
 }
 
 // dailyMeans groups hourly values by date and averages each day.
@@ -183,7 +204,12 @@ func writeJSON(path string, v any) error {
 	}
 	tmp := path + ".tmp"
 	if err := os.WriteFile(tmp, append(b, '\n'), 0o644); err != nil {
+		os.Remove(tmp)
 		return err
 	}
-	return os.Rename(tmp, path)
+	if err := os.Rename(tmp, path); err != nil {
+		os.Remove(tmp) // don't leave a stray temporary file behind
+		return err
+	}
+	return nil
 }
