@@ -1,0 +1,162 @@
+{
+  "location": "Lilongwe, Malawi",
+  "latitude": -14,
+  "longitude": 33.800003,
+  "unit": "µg/m³",
+  "source": "Open-Meteo Air Quality API, CAMS global model",
+  "source_url": "https://open-meteo.com/en/docs/air-quality-api",
+  "note": "Modelled estimates, not ground sensor readings.",
+  "generated_at": "2026-12-29T16:30:16Z",
+  "days": [
+    {
+      "date": "2026-11-29",
+      "mean": 11.6,
+      "hours": 24
+    },
+    {
+      "date": "2026-11-30",
+      "mean": 10.1,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-01",
+      "mean": 7,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-02",
+      "mean": 6.1,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-03",
+      "mean": 7.9,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-04",
+      "mean": 6.9,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-05",
+      "mean": 9.2,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-06",
+      "mean": 10.2,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-07",
+      "mean": 6.3,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-08",
+      "mean": 3.8,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-09",
+      "mean": 6.9,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-10",
+      "mean": 7.3,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-11",
+      "mean": 7.4,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-12",
+      "mean": 6.9,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-13",
+      "mean": 6.5,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-14",
+      "mean": 9.2,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-15",
+      "mean": 9.7,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-16",
+      "mean": 6,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-17",
+      "mean": 4.7,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-18",
+      "mean": 5.5,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-19",
+      "mean": 6.6,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-20",
+      "mean": 7.2,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-21",
+      "mean": 7.8,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-22",
+      "mean": 7.7,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-23",
+      "mean": 8.2,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-24",
+      "mean": 7.6,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-25",
+      "mean": 3.3,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-26",
+      "mean": 2.3,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-27",
+      "mean": 3.8,
+      "hours": 24
+    },
+    {
+      "date": "2026-12-28",
+      "mean": 2.5,
+      "hours": 24
+    }
+  ]
+}
