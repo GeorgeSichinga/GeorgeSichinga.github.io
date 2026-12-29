@@ -118,7 +118,7 @@ h2 + .sub { margin-top: 0; }
 .rows .d { grid-column: 1; color: var(--muted); font-size: 15px; margin-top: 3px; }
 
 /* numbered projects: roman numerals in a fixed left column */
-.projects { counter-reset: proj; }
+#projects { counter-reset: proj; }
 .projects > li { grid-template-columns: var(--num-col) 1fr var(--meta-col); counter-increment: proj; }
 .projects > li::before {
   content: counter(proj, upper-roman) "."; grid-row: 1 / span 4;
