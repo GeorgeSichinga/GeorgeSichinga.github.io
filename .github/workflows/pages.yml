@@ -29,6 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # full history, so the sitemap date is right
 
       - uses: actions/setup-go@v6
         with:
@@ -59,6 +61,8 @@ jobs:
           mkdir _site
           cp -r index.html robots.txt sitemap.xml css js img data _site/
           cp "George profile.jpg" _site/
+          # sitemap "last changed" = date of the last commit that touched the page
+          sed -i "s#<lastmod>.*</lastmod>#<lastmod>$(git log -1 --format=%cs -- index.html css js img)</lastmod>#" _site/sitemap.xml
 
       - uses: actions/configure-pages@v5
 
