@@ -1,24 +1,33 @@
 // George Sichinga — small enhancements. The page works fully without this file.
 //
 // Typing effect for the intro:
-//  * On load, the intro paragraphs type themselves out one after another.
-//  * Hovering (or tapping) a paragraph types it again.
-//  * Screen readers always get the full text at once, and people who ask
-//    their device for reduced motion just see the plain text.
+//  * On load, only the greeting ("Hi, I'm George.") types itself out.
+//    The other lines are readable straight away.
+//  * Hovering a line with the mouse types that line again.
+//  * Screen readers always get the full text once, and people who ask
+//    their device for reduced motion just see plain text.
 
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var paragraphs = document.querySelectorAll("[data-type]");
-  if (!paragraphs.length || reduceMotion) return;
+  if (!paragraphs.length) return;
 
-  var SPEED_MS = 26; // delay between characters
+  var SPEED_MS = 22;  // base delay between characters
+  var JITTER_MS = 30; // random extra delay, so it feels like a person typing
+
+  // One caret and one "who is typing" record for the whole page,
+  // so there can never be two blinking cursors at once.
+  var caret = document.createElement("span");
+  caret.className = "caret";
+  caret.setAttribute("aria-hidden", "true");
+  var active = null; // { p, timer }
 
   // Build three layers inside each paragraph:
   //   1. .sr-only    — the full text, read by screen readers
   //   2. .type-ghost — the full text, invisible, so the paragraph keeps its height
-  //   3. .type-live  — what the "typist" has written so far, drawn on top
+  //   3. .type-live  — what has been "typed" so far, drawn on top of the ghost
   paragraphs.forEach(function (p) {
     var text = p.textContent.trim();
     p.textContent = "";
@@ -35,51 +44,50 @@
     var live = document.createElement("span");
     live.className = "type-live";
     live.setAttribute("aria-hidden", "true");
-    live.textContent = text; // visible straight away until typing starts
+    live.textContent = text;
 
-    p.append(sr, ghost, live);
-    p._type = { text: text, live: live, timer: null };
+    p.appendChild(sr);
+    p.appendChild(ghost);
+    p.appendChild(live);
+    p._text = text;
+    p._live = live;
   });
 
-  // Type one paragraph. Returns a Promise that resolves when it is done,
-  // so we can chain paragraphs one after another with .then().
-  function type(p, keepCaret) {
-    var s = p._type;
-    clearTimeout(s.timer);
-    // only one blinking caret on the page at a time
-    document.querySelectorAll(".caret").forEach(function (c) { c.remove(); });
-    return new Promise(function (done) {
-      var i = 0;
-      var caret = document.createElement("span");
-      caret.className = "caret";
-      function step() {
-        s.live.textContent = s.text.slice(0, i);
-        s.live.appendChild(caret);
-        if (i++ < s.text.length) {
-          // a little randomness makes it feel like a person typing
-          s.timer = setTimeout(step, SPEED_MS + Math.random() * 40);
-        } else {
-          if (!keepCaret) caret.remove();
-          s.timer = null;
-          done();
-        }
+  // Stop whatever is typing and show its full text.
+  function finish() {
+    if (!active) return;
+    clearTimeout(active.timer);
+    active.p._live.textContent = active.p._text;
+    active = null;
+    caret.remove();
+  }
+
+  // Type one paragraph from the start.
+  function type(p) {
+    finish();
+    var i = 0;
+    active = { p: p, timer: null };
+    (function step() {
+      p._live.textContent = p._text.slice(0, i);
+      p._live.appendChild(caret);
+      if (i++ < p._text.length) {
+        active.timer = setTimeout(step, SPEED_MS + Math.random() * JITTER_MS);
+      } else {
+        // leave the caret blinking briefly (3 blinks, set in CSS), then remove it
+        active = null;
+        setTimeout(function () { if (!active) caret.remove(); }, 3000);
       }
-      step();
+    })();
+  }
+
+  // On load: type only the greeting.
+  setTimeout(function () { type(paragraphs[0]); }, 300);
+
+  // Hover with a mouse to retype a line. Touch and clicks are ignored,
+  // so selecting text to copy it never wipes it.
+  paragraphs.forEach(function (p) {
+    p.addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "mouse" && (!active || active.p !== p)) type(p);
     });
-  }
-
-  // On load: type every paragraph in order; keep the caret blinking on the last.
-  var list = Array.prototype.slice.call(paragraphs);
-  list.forEach(function (p) { p._type.live.textContent = ""; });
-  list.reduce(function (chain, p, idx) {
-    return chain.then(function () { return type(p, idx === list.length - 1); });
-  }, new Promise(function (r) { setTimeout(r, 350); }))
-    .then(function () { list.forEach(listen); });
-
-  // After the first run, hover or tap a paragraph to type it again.
-  function listen(p) {
-    function replay() { if (!p._type.timer) type(p, true); }
-    p.addEventListener("mouseenter", replay);
-    p.addEventListener("click", replay);
-  }
+  });
 })();
