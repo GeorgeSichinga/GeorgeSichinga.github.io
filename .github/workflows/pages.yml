@@ -60,7 +60,6 @@ jobs:
         run: |
           mkdir _site
           cp -r index.html robots.txt sitemap.xml css js img data _site/
-          cp "George profile.jpg" _site/
           # sitemap "last changed" = date of the last commit that touched the page
           sed -i "s#<lastmod>.*</lastmod>#<lastmod>$(git log -1 --format=%cs -- index.html css js img)</lastmod>#" _site/sitemap.xml
 
