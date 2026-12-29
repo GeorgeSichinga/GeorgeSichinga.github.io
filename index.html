@@ -51,8 +51,8 @@
     }
   }
   </script>
-  <meta name="theme-color" content="#FBFAF7" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0F1420" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
   <link rel="preload" as="image" href="img/george.webp" type="image/webp" />
   <link rel="stylesheet" href="css/site.css" />
   <script src="js/site.js" defer></script>
@@ -62,10 +62,10 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#main">George Sichinga<span>.</span></a>
+    <a class="brand" href="#main">George Sichinga</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -76,56 +76,48 @@
 <main id="main" class="wrap">
 
   <div class="hero">
-    <div>
-      <h1>George Sichinga</h1>
-      <p class="where">Lilongwe, Malawi · MSc Applied Data Science, LUANAR</p>
-      <ul class="tags" aria-label="Areas">
-        <li>Data science</li>
-        <li>Agricultural economics</li>
-        <li>Field research &amp; M&amp;E</li>
-      </ul>
-    </div>
     <div class="portrait">
       <picture>
         <source srcset="img/george.webp" type="image/webp" />
         <img src="img/george.jpg" alt="George Sichinga" width="360" height="360" fetchpriority="high" />
       </picture>
     </div>
-  </div>
+    <h1>George Sichinga</h1>
+    <p class="where">Lilongwe, Malawi · MSc Applied Data Science, LUANAR</p>
+    <ul class="tags" aria-label="Fields">
+      <li>Data science</li>
+      <li>Agricultural economics</li>
+      <li>Environment &amp; climate modelling</li>
+      <li>Field research &amp; M&amp;E</li>
+    </ul>
 
-  <div class="intro" id="about">
-    <p class="hello" data-type>Hi, I'm George.</p>
-    <p data-type>I study applied data science at LUANAR in Lilongwe, after a degree in agricultural economics.</p>
-    <p data-type>I build models that forecast air pollution and spot crop disease, collect and check survey data in the field, and teach R and Python.</p>
-    <p data-type>Right now I'm finishing my MSc thesis: forecasting tomorrow's PM2.5 in Lilongwe.</p>
-  </div>
-
-  <ul class="quick">
-    <li><a class="btn primary" href="#contact">Get in touch</a></li>
-    <li><a class="btn" href="https://github.com/GeorgeSichinga" rel="noopener">GitHub</a></li>
-    <li><a class="btn" href="https://www.linkedin.com/in/george-sichinga-871362256" rel="noopener">LinkedIn</a></li>
-  </ul>
-
-  <section id="work" aria-labelledby="work-h">
-    <p class="eyebrow">What I'm proudest of</p>
-    <h2 id="work-h">Work</h2>
-    <div class="cards">
-      <article class="card">
-        <span class="status card-status">In progress</span>
-        <h3 class="t">PM2.5 forecasting, Lilongwe</h3>
-        <p>MSc thesis. Forecasts tomorrow's PM2.5 from satellite and weather data with Random Forest, XGBoost and LSTM.</p>
-        <span class="when">2025 – now</span>
-      </article>
-      <article class="card">
-        <h3 class="t">Tomato leaf disease detection</h3>
-        <p>A CNN that spots tomato leaf diseases from photos. Presented at the MAREN-LUANAR HPC event, 2025.</p>
-        <span class="stat">3 days → under 2 hours on HPC</span>
-        <span class="when">2024 – 2025</span>
-      </article>
+    <div class="intro" id="about">
+      <p class="hello" data-type>Hi, I'm George.</p>
+      <p data-type>I'm an agricultural economist working in environment and climate modelling, based in Lilongwe, Malawi.</p>
+      <p data-type>I build machine learning models, collect and check survey data in the field, support monitoring and evaluation, and teach R and Python.</p>
+      <p data-type>I'm finishing my MSc thesis on PM2.5 forecasting.</p>
     </div>
 
-    <h3 class="sub">Other things I've built</h3>
-    <ul class="rows">
+    <ul class="quick hero-links">
+      <li><a class="btn primary" href="#contact">Get in touch</a></li>
+      <li><a class="btn" href="https://github.com/GeorgeSichinga" rel="noopener">GitHub</a></li>
+      <li><a class="btn" href="https://www.linkedin.com/in/george-sichinga-871362256" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+
+  <section id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">Projects</h2>
+    <ol class="rows projects">
+      <li class="lead">
+        <span class="t">PM2.5 forecasting, Lilongwe <span class="status">In progress</span></span>
+        <span class="m">2025 – now</span>
+        <span class="d">MSc thesis. Forecasts tomorrow's PM2.5 in Lilongwe from satellite and weather data, using Random Forest, XGBoost and LSTM.</span>
+      </li>
+      <li class="lead">
+        <span class="t">Tomato leaf disease detection</span>
+        <span class="m">2024 – 2025</span>
+        <span class="d">A CNN that tells whether a tomato leaf is diseased, built with B. Jeremiah. Moving training to MAREN's HPC cut it from <span class="stat">3 days to under 2 hours</span>. <a href="https://maren.ac.mw/signing-of-the-service-agreement-between-maren-and-luanar/" rel="noopener">MAREN story</a></span>
+      </li>
       <li>
         <span class="t">Empower AI and the EmpowerBros website</span>
         <span class="m"><a href="https://empowerbros-kappa.vercel.app/" rel="noopener">Live site</a></span>
@@ -156,11 +148,10 @@
         <span class="m"><a href="https://github.com/GeorgeSichinga/-Data-Mining-Using-A-Priori-Algorithm-for-Movie-rentals" rel="noopener">GitHub</a> · 2024</span>
         <span class="d">Association rule mining in R.</span>
       </li>
-    </ul>
+    </ol>
   </section>
 
   <section id="experience" aria-labelledby="exp-h">
-    <p class="eyebrow">Where I've worked in the field</p>
     <h2 id="exp-h">Experience</h2>
     <ul class="rows">
       <li>
@@ -192,7 +183,6 @@
   </section>
 
   <section id="teaching" aria-labelledby="teach-h">
-    <p class="eyebrow">Teaching and giving back</p>
     <h2 id="teach-h">Teaching &amp; community</h2>
     <ul class="rows">
       <li>
@@ -212,9 +202,8 @@
     </ul>
   </section>
 
-  <section id="speaking" aria-labelledby="talk-h">
-    <p class="eyebrow">Talks and abstracts</p>
-    <h2 id="talk-h">Speaking</h2>
+  <section id="abstracts" aria-labelledby="abs-h">
+    <h2 id="abs-h">Abstracts &amp; conferences</h2>
     <ul class="rows">
       <li>
         <span class="t">Whose infrastructure, whose advice? A disclosure audit of AI agricultural advisory deployments in Malawi, Kenya, and India</span>
@@ -224,35 +213,35 @@
       <li>
         <span class="t">Deep Learning in Agriculture: Tomato Leaf Disease Detection Using CNN</span>
         <span class="m">Apr 2025</span>
-        <span class="d">With B. Jeremiah. MAREN-LUANAR HPC Partnership Event, Lilongwe.</span>
+        <span class="d">With B. Jeremiah, at the signing of the MAREN and LUANAR HPC service agreement, Lilongwe. <a href="https://maren.ac.mw/signing-of-the-service-agreement-between-maren-and-luanar/" rel="noopener">MAREN story</a></span>
+        <figure class="photo">
+          <picture>
+            <source srcset="img/maren-2025.webp" type="image/webp" />
+            <img src="img/maren-2025.jpg" alt="George Sichinga and B. Jeremiah presenting their tomato disease detection work at the MAREN and LUANAR HPC event" width="600" height="400" loading="lazy" decoding="async" />
+          </picture>
+          <figcaption>Presenting at the MAREN and LUANAR HPC event, April 2025.</figcaption>
+        </figure>
       </li>
     </ul>
   </section>
 
-  <section id="skills" aria-labelledby="skills-h">
-    <p class="eyebrow">Tools I reach for</p>
-    <h2 id="skills-h">Skills</h2>
-    <dl class="skills">
-      <dt>Programming</dt>
-      <dd><ul class="chips"><li>Python</li><li>R</li><li>SQL</li><li>PHP</li></ul></dd>
-      <dt>Data science</dt>
-      <dd><ul class="chips"><li>scikit-learn</li><li>pandas</li><li>NumPy</li><li>Random Forest</li><li>XGBoost</li><li>LSTM</li><li>CNN</li></ul></dd>
-      <dt>Analysis tools</dt>
-      <dd><ul class="chips"><li>Stata</li><li>SPSS</li><li>RStudio</li><li>Excel</li><li>Streamlit</li><li>Power BI (basic)</li></ul></dd>
-      <dt>Field data</dt>
-      <dd><ul class="chips"><li>Survey Solutions</li><li>KoboToolbox</li><li>ODK</li><li>Survey design</li><li>Interviews &amp; FGDs</li></ul></dd>
-      <dt>Web</dt>
-      <dd><ul class="chips"><li>NestJS</li><li>Next.js</li><li>MySQL</li><li>USSD</li><li>Git &amp; GitHub</li></ul></dd>
-      <dt>Computing</dt>
-      <dd><ul class="chips"><li>HPC (MAREN)</li></ul></dd>
-      <dt>Languages</dt>
-      <dd>English (fluent) · Chichewa (native) · Tumbuka (native)</dd>
+  <section id="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">Tools</h2>
+    <dl class="tools">
+      <div><dt>Languages</dt><dd><ul class="chips"><li><svg aria-hidden="true"><use href="img/icons.svg#python"/></svg>Python</li><li><svg aria-hidden="true"><use href="img/icons.svg#r"/></svg>R</li><li><svg aria-hidden="true"><use href="img/icons.svg#g-db"/></svg>SQL</li><li><svg aria-hidden="true"><use href="img/icons.svg#php"/></svg>PHP</li></ul></dd></div>
+      <div><dt>Data &amp; ML</dt><dd><ul class="chips"><li><svg aria-hidden="true"><use href="img/icons.svg#pandas"/></svg>pandas</li><li><svg aria-hidden="true"><use href="img/icons.svg#numpy"/></svg>NumPy</li><li><svg aria-hidden="true"><use href="img/icons.svg#scikitlearn"/></svg>scikit-learn</li><li><svg aria-hidden="true"><use href="img/icons.svg#streamlit"/></svg>Streamlit</li></ul></dd></div>
+      <div><dt>Statistics</dt><dd><ul class="chips"><li><svg aria-hidden="true"><use href="img/icons.svg#g-chart"/></svg>Stata</li><li><svg aria-hidden="true"><use href="img/icons.svg#g-chart"/></svg>SPSS</li><li><svg aria-hidden="true"><use href="img/icons.svg#rstudioide"/></svg>RStudio</li><li><svg aria-hidden="true"><use href="img/icons.svg#microsoftexcel"/></svg>Excel</li><li><svg aria-hidden="true"><use href="img/icons.svg#powerbi"/></svg>Power BI (basic)</li></ul></dd></div>
+      <div><dt>Field data</dt><dd><ul class="chips"><li><svg aria-hidden="true"><use href="img/icons.svg#g-field"/></svg>Survey Solutions</li><li><svg aria-hidden="true"><use href="img/icons.svg#g-field"/></svg>KoboToolbox</li><li><svg aria-hidden="true"><use href="img/icons.svg#g-field"/></svg>ODK</li></ul></dd></div>
+      <div><dt>Web &amp; code</dt><dd><ul class="chips"><li><svg aria-hidden="true"><use href="img/icons.svg#nextdotjs"/></svg>Next.js</li><li><svg aria-hidden="true"><use href="img/icons.svg#nestjs"/></svg>NestJS</li><li><svg aria-hidden="true"><use href="img/icons.svg#mysql"/></svg>MySQL</li><li><svg aria-hidden="true"><use href="img/icons.svg#g-phone"/></svg>USSD</li><li><svg aria-hidden="true"><use href="img/icons.svg#git"/></svg>Git</li><li><svg aria-hidden="true"><use href="img/icons.svg#github"/></svg>GitHub</li></ul></dd></div>
+      <div><dt>Computing</dt><dd><ul class="chips"><li><svg aria-hidden="true"><use href="img/icons.svg#g-server"/></svg>HPC (MAREN)</li></ul></dd></div>
+      <div><dt>Methods</dt><dd><ul class="chips"><li>Random Forest</li><li>XGBoost</li><li>LSTM</li><li>CNN</li><li>Survey design</li><li>Interviews &amp; FGDs</li></ul></dd></div>
+      <div><dt>Spoken</dt><dd><ul class="chips"><li>English (fluent)</li><li>Chichewa (native)</li><li>Tumbuka (native)</li></ul></dd></div>
     </dl>
   </section>
 
   <section id="education" aria-labelledby="edu-h">
-    <p class="eyebrow">Where I studied</p>
     <h2 id="edu-h">Education &amp; training</h2>
+    <h3 class="sub">Degrees</h3>
     <ul class="rows">
       <li>
         <span class="t">MSc Applied Data Science (Environment and Climate Modelling), LUANAR <span class="status">In progress</span></span>
@@ -263,6 +252,9 @@
         <span class="m">2019 – 2024</span>
         <span class="d">Upper Credit</span>
       </li>
+    </ul>
+    <h3 class="sub">Training</h3>
+    <ul class="rows">
       <li>
         <span class="t">Data Collection and Machine Learning Short Course</span>
         <span class="m">Mar 2025</span>
@@ -275,7 +267,7 @@
       </li>
       <li>
         <span class="t">Working and Learning with Generative AI</span>
-        <span class="m">25 hours</span>
+        <span class="m"></span>
         <span class="d">Chalmers University of Technology.</span>
       </li>
       <li>
@@ -286,7 +278,6 @@
   </section>
 
   <section id="contact" class="contact" aria-labelledby="contact-h">
-    <p class="eyebrow">Say hello</p>
     <h2 id="contact-h">Working on something with data?</h2>
     <p>I'm open to research, data and M&amp;E work. References available on request.</p>
     <ul class="quick">
@@ -295,7 +286,6 @@
       <li><a class="btn" href="https://wa.me/265997079810" rel="noopener">WhatsApp</a></li>
     </ul>
   </section>
-
 </main>
 
 <footer class="wrap">
