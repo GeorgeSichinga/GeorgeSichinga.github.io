@@ -16,12 +16,13 @@
   --mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Menlo, Consolas, monospace;
   --meta-col: 9rem;    /* right-hand date column, shared by every list so they line up */
   --num-col: 2.6rem;   /* left-hand roman numeral column */
+  --series: #257de0;   /* chart line; validated against the white surface */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #000000; --band: #1C1C1E; --text: #F5F5F7; --body: #F5F5F7; --muted: #A1A1A6;
-    --line: #2C2C2E; --link: #2997FF; --accent: #D2D2D7; --on-dark: #000000;
+    --line: #2C2C2E; --link: #2997FF; --accent: #D2D2D7; --on-dark: #000000; --series: #338ced;
   }
 }
 
@@ -148,6 +149,34 @@ h2 + .sub { margin-top: 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0; padding: 0; list-style: none; }
 .chips li { display: inline-flex; align-items: center; gap: 6px; background: var(--band); color: var(--text); border-radius: 8px; padding: 3px 10px; font-size: 14px; font-weight: 400; }
 .chips svg { width: 14px; height: 14px; fill: currentColor; flex: none; }
+
+/* air quality chart */
+.air-lede { margin: -8px 0 14px; color: var(--muted); font-size: 15px; }
+.air-chart { position: relative; min-height: 210px; border-radius: 8px; }
+.air-chart:focus-visible { outline-offset: 6px; }
+.air-chart svg { display: block; touch-action: pan-y; }
+.air-msg { margin: 0; padding: 80px 0; text-align: center; color: var(--muted); font-size: 15px; }
+.air-grid { stroke: var(--line); stroke-width: 1; }
+.air-axis { fill: var(--muted); font: 400 12px var(--font); }
+.air-ref { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.air-area { fill: var(--series); opacity: 0.1; }
+.air-line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.air-dot { fill: var(--series); stroke: var(--bg); stroke-width: 2; }
+.air-end { fill: var(--text); font: 500 12px var(--font); }
+.air-cross { stroke: var(--muted); stroke-width: 1; }
+.air-tip {
+  position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 5px 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  font-size: 13px; line-height: 1.35; white-space: nowrap;
+}
+.air-tip strong { display: block; font-weight: 600; }
+.air-tip span { color: var(--muted); }
+.air-source { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.air-table { margin-top: 10px; font-size: 14px; }
+.air-table summary { cursor: pointer; color: var(--link); }
+.air-table table { border-collapse: collapse; margin-top: 8px; }
+.air-table th, .air-table td { text-align: left; padding: 3px 24px 3px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.air-table th { color: var(--muted); }
 
 /* contact */
 .contact p { margin: 0 0 16px; max-width: 560px; }

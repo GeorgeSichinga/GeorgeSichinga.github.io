@@ -56,6 +56,7 @@
   <link rel="preload" as="image" href="img/george.webp" type="image/webp" />
   <link rel="stylesheet" href="css/site.css" />
   <script src="js/site.js" defer></script>
+  <script src="js/air.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -104,6 +105,26 @@
       <li><a class="btn" href="https://www.linkedin.com/in/george-sichinga-871362256" rel="noopener">LinkedIn</a></li>
     </ul>
   </div>
+
+  <section id="air" aria-labelledby="air-h">
+    <h2 id="air-h">Lilongwe air, last 30 days</h2>
+    <p class="air-lede">Daily mean PM2.5, the pollutant my thesis forecasts. Updated every day.</p>
+    <div class="air-chart" id="air-chart" role="img" tabindex="0" aria-label="Chart of daily mean PM2.5 in Lilongwe">
+      <p class="air-msg">Loading air quality data…</p>
+      <noscript><p>The chart needs JavaScript.</p></noscript>
+    </div>
+    <p class="sr-only" id="air-live" aria-live="polite"></p>
+    <p class="air-source">
+      Modelled data, not ground sensors: <a href="https://open-meteo.com/en/docs/air-quality-api" rel="noopener">Open-Meteo</a> air quality API, using the CAMS global model from the Copernicus Atmosphere Monitoring Service. Dashed line: WHO 24-hour guideline, 15 µg/m³. <span id="air-updated"></span>
+    </p>
+    <details class="air-table">
+      <summary>Show the numbers</summary>
+      <table id="air-table">
+        <thead><tr><th scope="col">Day</th><th scope="col">PM2.5 (µg/m³)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </details>
+  </section>
 
   <section id="projects" aria-labelledby="projects-h">
     <h2 id="projects-h">Projects</h2>
