@@ -29,6 +29,7 @@ Static personal portfolio for George Sichinga, served by GitHub Pages at https:/
 - Get evidence and exact wording before publishing the EmpowerBros USAID and Youth Well-Being Prize claims.
 - Label the USSD market linkage platform for legume farmers "In progress". Describe only what it is meant to do, claim no users or results, and do not link to its code.
 - Label the PM2.5 air quality project "In progress".
+- Label the crop calendar shifts project "In progress" until it has results from real CHIRPS data (the repo's data files are synthetic test data). It does not use ERA5.
 - Never make a repo public or link to unfinished work. Link only repos that are already public, and check with George before adding each link.
 - Where a project has no public code, give a short description (and a screenshot or chart if George provides one). Never write "repo coming soon".
 - Keep the phone number visible in the contact section, with tap-to-call and WhatsApp links, alongside the email.
