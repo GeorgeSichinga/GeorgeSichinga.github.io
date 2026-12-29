@@ -68,8 +68,14 @@
     var i = 0;
     active = { p: p, timer: null };
     (function step() {
+      // typed part + caret + the untyped rest (hidden but still taking space),
+      // so every line wraps and centres exactly like the full text
       p._live.textContent = p._text.slice(0, i);
       p._live.appendChild(caret);
+      var rest = document.createElement("span");
+      rest.className = "type-rest";
+      rest.textContent = p._text.slice(i);
+      p._live.appendChild(rest);
       if (i++ < p._text.length) {
         active.timer = setTimeout(step, SPEED_MS + Math.random() * JITTER_MS);
       } else {

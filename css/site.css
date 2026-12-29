@@ -83,8 +83,9 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
    and draws the typed text on top of it. */
 .type-ghost { visibility: hidden; }
 .type-live { position: absolute; inset: 0; }
+.type-rest { visibility: hidden; }
 .caret {
-  display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -0.15em;
+  display: inline-block; width: 2px; height: 1.05em; margin: 0 -1px; vertical-align: -0.15em; /* zero net width: never changes wrapping */
   background: var(--text); animation: blink 1s steps(1) 3;
 }
 @keyframes blink { 50% { opacity: 0; } }
@@ -167,6 +168,10 @@ footer.wrap { margin-top: 72px; padding-top: 24px; padding-bottom: 40px; border-
   .projects .m { grid-row: 2; }
   .tools > div { grid-template-columns: 1fr; }
   .top nav ul { gap: 14px; }
+}
+
+@media (max-width: 360px) {
+  .top .wrap { flex-wrap: wrap; justify-content: center; row-gap: 2px; padding-top: 8px; padding-bottom: 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
