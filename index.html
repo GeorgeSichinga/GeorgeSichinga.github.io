@@ -109,10 +109,9 @@
   <section id="air" aria-labelledby="air-h">
     <h2 id="air-h">Lilongwe air, last 30 days</h2>
     <p class="air-lede">Daily mean PM2.5, the pollutant my thesis forecasts. Updated every day.</p>
-    <div class="air-chart" id="air-chart" role="img" tabindex="0" aria-label="Chart of daily mean PM2.5 in Lilongwe">
-      <p class="air-msg">Loading air quality data…</p>
-      <noscript><p>The chart needs JavaScript.</p></noscript>
-    </div>
+    <p class="air-msg" id="air-msg">Loading air quality data…</p>
+    <noscript><p class="air-msg">The chart needs JavaScript. The numbers are in the table below once it loads.</p></noscript>
+    <div class="air-chart" id="air-chart" hidden></div>
     <p class="sr-only" id="air-live" aria-live="polite"></p>
     <p class="air-source">
       Modelled data, not ground sensors: <a href="https://open-meteo.com/en/docs/air-quality-api" rel="noopener">Open-Meteo</a> air quality API, using the CAMS global model from the Copernicus Atmosphere Monitoring Service. Dashed line: WHO 24-hour guideline, 15 µg/m³. <span id="air-updated"></span>
@@ -120,6 +119,7 @@
     <details class="air-table">
       <summary>Show the numbers</summary>
       <table id="air-table">
+        <caption class="sr-only">Daily mean PM2.5 in Lilongwe, newest first</caption>
         <thead><tr><th scope="col">Day</th><th scope="col">PM2.5 (µg/m³)</th></tr></thead>
         <tbody></tbody>
       </table>

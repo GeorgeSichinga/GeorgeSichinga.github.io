@@ -155,7 +155,7 @@ h2 + .sub { margin-top: 0; }
 .air-chart { position: relative; min-height: 210px; border-radius: 8px; }
 .air-chart:focus-visible { outline-offset: 6px; }
 .air-chart svg { display: block; touch-action: pan-y; }
-.air-msg { margin: 0; padding: 80px 0; text-align: center; color: var(--muted); font-size: 15px; }
+.air-msg { margin: 0; padding: 60px 0; text-align: center; color: var(--muted); font-size: 15px; }
 .air-grid { stroke: var(--line); stroke-width: 1; }
 .air-axis { fill: var(--muted); font: 400 12px var(--font); }
 .air-ref { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
@@ -176,7 +176,7 @@ h2 + .sub { margin-top: 0; }
 .air-table summary { cursor: pointer; color: var(--link); }
 .air-table table { border-collapse: collapse; margin-top: 8px; }
 .air-table th, .air-table td { text-align: left; padding: 3px 24px 3px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
-.air-table th { color: var(--muted); }
+.air-table thead th { color: var(--muted); }
 
 /* contact */
 .contact p { margin: 0 0 16px; max-width: 560px; }
